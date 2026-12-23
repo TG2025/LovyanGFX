@@ -2608,25 +2608,25 @@ namespace lgfx
       }
 
       startWrite();
-      writeFillRect(x, y, w, offset, TFT_WHITE);
+      writeFillRect(x, y, w, offset, TFT_BLACK);
       int_fast16_t dy = y + offset;
       if (thickness)
       {
         int_fast16_t iy = 0;
         do {
-          writeFillRect(x, dy, offset, thickness, TFT_WHITE);
+          writeFillRect(x, dy, offset, thickness, TFT_BLACK);
           int_fast16_t ix = 0;
           int_fast16_t dx = x + offset;
           do {
-            setColor(lgfx_qrcode_getModule(&qrcode, ix, iy) ? TFT_BLACK : TFT_WHITE);
+            setColor(lgfx_qrcode_getModule(&qrcode, ix, iy) ? TFT_WHITE : TFT_BLACK);
             writeFillRect(dx, dy, thickness, thickness);
             dx += thickness;
           } while (++ix < qrcode.size);
-          writeFillRect(dx, dy, x + w - dx, thickness, TFT_WHITE);
+          writeFillRect(dx, dy, x + w - dx, thickness, TFT_BLACK);
           dy += thickness;
         } while (++iy < qrcode.size);
       }
-      writeFillRect(x, dy, w, y + w - dy, TFT_WHITE);
+      writeFillRect(x, dy, w, y + w - dy, TFT_BLACK);
       endWrite();
       break;
     }
